@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossos Diferenciais</title>
+    <!-- Carrega o Tailwind CSS via CDN para classes utilitárias -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Estilos Customizados para Glassmorphism, Gradientes e Animações -->
+    <style>
+        /* Efeitos de fundo com gradiente e blur */
+        .hero-bg-effect {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            opacity: 0.2;
+        }
+
+        /* Estilo "Glassmorphism" para os cards */
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Efeito de brilho no hover (pseudo-elemento) */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            /* NOVO GRADIENTE: tons mais claros de azul e um roxo/magenta */
+            background: linear-gradient(135deg, #a1e3ff, #a1bbff, #caa1ff);
+            z-index: -1;
+            filter: blur(15px);
+            opacity: 0;
+            border-radius: 1rem; /* rounded-2xl equivalent */
+            transition: opacity 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card:hover::before {
+            opacity: 0.7;
+        }
+
+        /* Animação de fade-in-up (com delays sequenciais) */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+
+        /* Definições de Delay (Tailwind não suporta indexação, então usamos classes separadas) */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+        .delay-7 { animation-delay: 0.7s; }
+        .delay-8 { animation-delay: 0.8s; }
+        .delay-9 { animation-delay: 0.9s; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased">
+    
+    <!-- Seção Principal -->
+    <section class="relative py-20 sm:py-28 overflow-hidden">
+        
+        <!-- Efeitos de Fundo Blur -->
+        <div class="hero-bg-effect bg-blue-600" style="top: -20%; left: -100px;"></div>
+        <div class="hero-bg-effect bg-cyan-500" style="bottom: -20%; right: -100px;"></div>
+
+        <!-- Container do Conteúdo -->
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
+
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16 animate-fade-in-up delay-1">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
+                    Nossos
+                    <!-- Destaque em gradiente -->
+                    <span class="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+                        Diferenciais
+                    </span>
+                </h2>
+                <p class="text-lg sm:text-xl text-gray-600">
+                    Conheça os benefícios exclusivos que oferecemos para cuidar da sua saúde
+                </p>
+            </div>
+
+            <!-- Grid de Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- Card 1: Rede Credenciada -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-3">
+                    <div class="mb-4 text-4xl">🏥</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Rede Credenciada</h3>
+                    <p class="text-gray-600">Mais de 5.000 hospitais e clínicas em todo o Brasil</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja a rede
+                    </a>
+                </div>
+
+                <!-- Card 2: Atendimento 24h -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-4">
+                    <div class="mb-4 text-4xl">📞</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Atendimento 24h</h3>
+                    <p class="text-gray-600">Suporte médico e orientação disponível a qualquer hora</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja tudo
+                    </a>
+                </div>
+
+                <!-- Card 3: Cobertura Completa -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-5">
+                    <div class="mb-4 text-4xl">💊</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Cobertura Completa</h3>
+                    <p class="text-gray-600">Consultas, exames, cirurgias e medicamentos inclusos</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja tudo
+                    </a>
+                </div>
+
+                <!-- Card 4: Emergência -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-6">
+                    <div class="mb-4 text-4xl">🚑</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Emergência</h3>
+                    <p class="text-gray-600">Atendimento de emergência rápido e eficiente</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja tudo
+                    </a>
+                </div>
+
+                <!-- Card 5: Especialistas -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-7">
+                    <div class="mb-4 text-4xl">👨‍⚕️</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Especialistas</h3>
+                    <p class="text-gray-600">Acesso a médicos especialistas de renome</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja tudo
+                    </a>
+                </div>
+
+                <!-- Card 6: App Móvel -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-8">
+                    <div class="mb-4 text-4xl">📱</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">App Móvel</h3>
+                    <p class="text-gray-600">Gerencie seu plano pelo celular com facilidade</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja tudo
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</body>
+</html>

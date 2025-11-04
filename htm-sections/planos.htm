@@ -1,0 +1,328 @@
+<!-- 
+  INÍCIO DA SEÇÃO DE PLANOS ODONTOLÓGICOS
+  Este bloco é autossuficiente e pode ser colado em qualquer página.
+-->
+
+<!-- 
+  DEPENDÊNCIAS
+  Carregadas aqui para garantir que a seção funcione de forma independente.
+-->
+<!-- 1. Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- 2. Inter Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- 3. Estilos Personalizados Essenciais -->
+<style>
+  /* Aplica a fonte Inter especificamente dentro desta seção 
+    para evitar conflito com a fonte principal do site.
+  */
+  #planos.font-sans,
+  #planos .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  /* Estilos personalizados para a imagem de destaque e overlay.
+  */
+  #planos .highlight-image-col {
+    background-image: url('https://www.kindpng.com/picc/m/30-305292_people-family-taking-photos-family-png-transparent-png.png');
+    background-size: cover;
+    background-position: center;
+    position: relative; 
+  }
+  #planos .highlight-image-overlay-adjusted {
+    background-image: linear-gradient(to top, rgba(17, 24, 39, 0.8), rgba(0,0,0,0)); /* Padrão móvel */
+  }
+  @media (min-width: 768px) {
+    #planos .highlight-image-overlay-adjusted {
+      background-image: linear-gradient(to left, rgba(17, 24, 39, 0.8), rgba(0,0,0,0)); /* Desktop */
+    }
+  }
+</style>
+
+<!-- Definição do Ícone de Checkmark (necessário para os cartões) -->
+<svg aria-hidden="true" style="display: none;">
+  <symbol id="icon-check" viewBox="0 0 20 20" fill="currentColor">
+    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+  </symbol>
+</svg>
+
+<!-- 
+  SEÇÃO PRINCIPAL DOS PLANOS
+  A classe bg-[#111827] (fundo escuro) foi movida para cá.
+-->
+<section id="planos" class="options-section relative w-full text-white py-16 md:py-24 overflow-hidden font-sans bg-[#111827]">
+  
+  <!-- Efeito de Fundo Sutil -->
+  <div class="options-bg-effect absolute inset-0 m-auto w-2/3 h-2/3 bg-blue-900/20 blur-[150px] rounded-full -z-0"></div>
+
+  <!-- Container de Conteúdo Centralizado -->
+  <div class="options-container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- 1. Header -->
+    <header class="options-header text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+      <p class="options-subtitle text-sm font-semibold uppercase tracking-wider text-[#22d3ee] mb-2">
+        Nossos Planos
+      </p>
+      <h2 class="options-title text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+        Escolha a proteção ideal para seu sorriso.
+      </h2>
+      <p class="options-description text-lg text-[#d1d5db]">
+        Dos cuidados essenciais aos tratamentos estéticos mais avançados, temos o plano perfeito para você, sua família ou sua empresa.
+      </p>
+    </header>
+
+    <!-- 2. Toggle Buttons -->
+    <div class="options-toggle flex justify-center items-center bg-gray-900/70 border border-gray-700 rounded-full p-1.5 max-w-xs sm:max-w-sm mx-auto mb-12 lg:mb-16">
+      <button id="btn-pessoas"
+        class="toggle-button w-1/2 py-2 px-4 rounded-full text-sm md:text-base font-semibold transition-all duration-300"
+        onclick="showPlans('pessoas')">
+        Para Pessoas
+      </button>
+      <button id="btn-empresas"
+        class="toggle-button w-1/2 py-2 px-4 rounded-full text-sm md:text-base font-semibold transition-all duration-300"
+        onclick="showPlans('empresas')">
+        Para Empresas
+      </button>
+    </div>
+
+    <!-- 
+      DYNAMIC CONTENT WRAPPER
+      Esta seção será populada pelo JavaScript.
+    -->
+    <div id="plans-wrapper">
+
+      <!-- 3. Highlighted Plan Container -->
+      <div id="highlight-container" class="relative mb-8">
+        <!-- O plano em destaque será injetado aqui -->
+      </div>
+
+      <!-- 4. Disclaimer -->
+      <p class="options-disclaimer text-xs text-[#6b7280] text-center max-w-lg mx-auto mb-12 lg:mb-16">
+        † Valores "a partir de" baseados em revendedores e podem variar por localidade, forma de pagamento ou condições específicas. Verifique o contrato.
+      </p>
+
+      <!-- 5. Other Plans Grid -->
+      <!-- Grid Title -->
+      <h3 id="grid-title" class="options-grid-title text-2xl md:text-3xl font-bold text-white text-center mb-8">
+        <!-- O título do grid será injetado aqui -->
+      </h3>
+
+      <!-- Grid -->
+      <div id="options-grid-container" class="options-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <!-- Outros planos serão injetados aqui -->
+      </div>
+
+    </div>
+    <!-- END DYNAMIC CONTENT WRAPPER -->
+
+
+  </div> <!-- End .options-container -->
+
+
+  <!-- JavaScript para a Funcionalidade de Toggle (essencial para a seção) -->
+  <script>
+    // --- 1. ARMAZENAMENTO DE DADOS DOS PLANOS ---
+    const allPlans = {
+      // --- Planos para Pessoas ---
+      pessoas: {
+        highlight: {
+          name: "DENTAL 205",
+          subtitle: "Nacional / Pessoas físicas ou familiares",
+          imageText: "nacional | pessoa física | familiares",
+          price: "42,50",
+          priceNote: "(p/ 3+ pessoas)",
+          tag: "Lista de Tratamentos com início em 24h",
+          features: [
+            "Consultas, limpas, radiografias",
+            "Extração de siso e tratamento de canal",
+            "Documentação ortodontica básica"
+          ]
+        },
+        grid: [
+          { name: "DENTAL KIDS K25", subtitle: "Nacional / Crianças de 0 a 13 anos", price: "32,89", features: ["Cobertura clínica para infância", "Consultas de rotina e aplicação de flúor", "Focado em prevenção"] },
+          { name: "E50 – Clareamento", subtitle: "Nacional / Linha estética", price: "75,94", features: ["Cobertura clínica básica", "Clareamento dental (gel + moldeiras)"] },
+          { name: "E80 – Ortodontia", subtitle: "Nacional / Linha estética - ortodontia", price: "99,11", features: ["Cobertura clínica completa", "Instalação e manutenção de aparelho", "Clareamento incluso"] },
+          { name: "E90 – Prótese Estética", subtitle: "Nacional / Linha estética - próteses", price: "166,87", features: ["Cobertura clínica completa", "Próteses fixas e móveis", "Facetas e coroas em porcelana", "Clareamento"] },
+          { name: "E170 – Orto + Prótese", subtitle: "Nacional / Linha estética premium", price: "187,77", features: ["Ortodontia completa", "Prótese estética (coroas, facetas)", "Clareamento"] }
+        ]
+      },
+      // --- Planos para Empresas ---
+      empresas: {
+        highlight: {
+          name: "DENTAL 205",
+          subtitle: "Nacional / De 2 a 99 vidas | Clássico",
+          imageText: "Nacional / De 2 a 99 vidas | Clássico",
+          price: "20,90",
+          priceNote: null, // Sem nota de preço
+          tag: null, // Sem tag especial
+          features: [
+            "Documentação ortodôntica",
+            "Extração de dente do siso",
+            "Tratamento de canal",
+            "+200 procedimentos"
+          ]
+        },
+        grid: [
+          { name: "CLAREAMENTO E50", subtitle: "Regional / De 2 a 99 vidas | Estético", price: "33,27", features: ["Clareamento", "Documentação ortodôntica", "Tratamento de canal", "+210 procedimentos"] },
+          { name: "PRÓTESE CLÍNICA E60", subtitle: "Nacional / De 2 a 99 vidas | Estético", price: "56,90", features: ["Clareamento (gel + moldeira)", "“Ponte Móvel” e dentadura", "Placa de bruxismo", "+230 procedimentos"] },
+          { name: "ORTODONTIA E80", subtitle: "Nacional / De 2 a 99 vidas | Estético", price: "59,70", features: ["Clareamento (gel + moldeira)", "Documentação ortodôntica", "Aparelho fixo metálico", "+270 procedimentos"] },
+          { name: "PRÓTESE ESTÉTICA E90", subtitle: "Nacional / De 2 a 99 vidas | Estético", price: "67,70", features: ["Clareamento (gel + moldeira)", "“Ponte Móvel” e dentadura", "Próteses em resina e cerâmica", "+250 procedimentos"] },
+          { name: "ORTO + PRÓTESE E170", subtitle: "Nacional / De 2 a 99 vidas | Estético", price: "93,07", features: ["Clareamento (gel + moldeira)", "Aparelho fixo metálico", "Próteses em resina e cerâmica", "+300 procedimentos"] },
+          { name: "DENTAL P1500", subtitle: "Nacional / De 4 a 99 vidas | Premium", price: "71,57", features: ["Clareamento (gel + moldeira)", "Tomografia", "Placa de bruxismo", "+230 procedimentos"] },
+          { name: "DENTAL P2500", subtitle: "Nacional / De 4 a 99 vidas | Premium", price: "131,02", features: ["Clareamento (gel + moldeira)", "Aparelho fixo metálico", "“Ponte Fixa” e coroas", "+350 procedimentos"] },
+          { name: "DENTAL P6500", subtitle: "Nacional / De 4 a 99 vidas | Premium", price: "145,21", features: ["Clareamento a LASER", "Aparelho fixo estético", "Faceta e onlay em porcelana", "+360 procedimentos"] },
+          { name: "DENTAL P7500", subtitle: "Nacional / De 4 a 99 vidas | Premium", price: "339,27", features: ["Clareamento a LASER", "Aparelho fixo metálico", "Implante e próteses", "+390 procedimentos"] }
+        ]
+      }
+    };
+
+    // --- 2. FUNÇÕES E LÓGICA DE TOGGLE ---
+    // Envolve tudo em uma IIFE (Immediately Invoked Function Expression)
+    // para evitar poluir o escopo global e garantir que o script 
+    // encontre os elementos corretos dentro DESTA seção.
+    (function() {
+      // Assegura que o script não execute até que o DOM esteja pronto
+      // E que ele só rode UMA VEZ.
+      if (document.getElementById('planos').dataset.initialized) {
+        return;
+      }
+      
+      const section = document.getElementById('planos');
+      if (!section) return;
+
+      const btnPessoas = section.querySelector('#btn-pessoas');
+      const btnEmpresas = section.querySelector('#btn-empresas');
+      const highlightContainer = section.querySelector('#highlight-container');
+      const gridTitle = section.querySelector('#grid-title');
+      const gridContainer = section.querySelector('#options-grid-container');
+
+      if (!btnPessoas || !btnEmpresas || !highlightContainer || !gridTitle || !gridContainer) {
+        console.error("Erro: Não foi possível inicializar a seção de planos. Elementos-chave não encontrados.");
+        return;
+      }
+
+      // Marca a seção como inicializada
+      section.dataset.initialized = 'true';
+
+      const activeClasses = ['bg-gradient-to-r', 'from-blue-500', 'to-cyan-400', 'text-white', 'shadow-md'];
+      const inactiveClasses = ['text-gray-300', 'hover:bg-gray-700', 'bg-transparent'];
+
+      // --- Funções de Template ---
+
+      function createFeatureList(features, iconSize = 'small') {
+        const iconClass = (iconSize === 'large')
+          ? "w-5 h-5 text-[#22d3ee] mr-3 flex-shrink-0 mt-1"
+          : "w-4 h-4 text-[#22d3ee] mr-2 flex-shrink-0 mt-1";
+        
+        return features.map(feature => `
+          <li class="flex items-start">
+            <svg class="${iconClass}" fill="currentColor" viewBox="0 0 20 20">
+              <use href="#icon-check"></use>
+            </svg>
+            <span class="text-[#d1d5db]">${feature}</span>
+          </li>
+        `).join('');
+      }
+
+      function createHighlightCard(plan) {
+        const priceNoteHTML = plan.priceNote ? `<p class="text-sm text-gray-400 mb-2">${plan.priceNote}</p>` : '';
+        const tagHTML = plan.tag ? `<span class="text-sm font-semibold text-blue-200 bg-blue-800/50 px-3 py-1 rounded-full w-fit mb-4">${plan.tag}</span>` : '';
+        
+        return `
+          <div class="highlight-badge absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 md:left-auto md:right-6 md:translate-x-0 z-20 px-4 py-1.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full whitespace-nowrap">
+            Mais Recomendado
+          </div>
+          <div class="highlight-card group relative z-10 bg-gray-800/60 backdrop-blur-lg border border-blue-500/50 rounded-2xl overflow-hidden">
+            <div class="highlight-grid grid grid-cols-1 md:grid-cols-2">
+              <div class="highlight-image-col relative w-full h-64 md:h-auto rounded-t-2xl md:rounded-tr-none md:rounded-l-2xl overflow-hidden">
+                <div class="highlight-image-overlay-adjusted absolute inset-0"></div>
+                <div class="absolute bottom-4 left-4 right-4 text-white md:left-8 md:right-8 md:bottom-8 z-10">
+                  <div class="bg-black/40 p-3 rounded-lg inline-block">
+                    <p class="font-bold text-lg md:text-2xl text-cyan-300">${plan.name}</p>
+                    <p class="text-sm md:text-base text-gray-200">${plan.imageText}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="highlight-text-col p-8 md:p-12 flex flex-col">
+                <h3 class="text-2xl font-bold text-white">${plan.name}</h3>
+                <p class="text-base text-blue-300/80 mb-4">${plan.subtitle}</p>
+                <div class="price-amount text-5xl md:text-6xl font-extrabold text-white my-2">
+                  R$ ${plan.price} <span class="text-xl font-normal text-gray-300">/mês</span>
+                </div>
+                ${priceNoteHTML}
+                ${tagHTML}
+                <ul class="features-list space-y-3 my-6 flex-grow">
+                  ${createFeatureList(plan.features, 'large')}
+                </ul>
+                <a href="#" class="cta-button cta-button-highlight block w-full mt-auto bg-[#374151] text-white font-semibold py-3 px-6 rounded-lg text-center transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:to-cyan-400 group-hover:shadow-lg group-hover:shadow-blue-500/30">
+                  Contratar Agora
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function createPlanCard(plan) {
+        return `
+          <div class="plan-card group bg-gray-800/60 backdrop-blur-lg border border-white/20 rounded-2xl p-8 flex flex-col transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/30">
+            <div class="plan-card-content flex-grow">
+              <h4 class="text-xl font-bold text-white">${plan.name}</h4>
+              <p class="text-sm text-blue-300/80 mb-3">${plan.subtitle}</p>
+              <div class="text-2xl font-bold text-white my-2">
+                R$ ${plan.price} <span class="text-base font-normal text-gray-300">/mês</span>
+              </div>
+              <ul class="space-y-2 my-4 text-sm">
+                ${createFeatureList(plan.features, 'small')}
+              </ul>
+            </div>
+            <a href="#" class="cta-button cta-button-standard block w-full mt-8 bg-[#374151] text-white font-semibold py-3 px-6 rounded-lg text-center transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:to-cyan-400 group-hover:shadow-lg group-hover:shadow-blue-500/30">
+              Contratar Agora
+            </a>
+          </div>
+        `;
+      }
+
+      // --- Função de Renderização ---
+      function renderPlans(type) {
+        const data = allPlans[type];
+        if (!data) return;
+
+        highlightContainer.innerHTML = createHighlightCard(data.highlight);
+        gridTitle.innerText = (type === 'pessoas') ? 'Outras Opções de Planos' : 'Outras Opções para Empresas';
+        gridContainer.innerHTML = data.grid.map(createPlanCard).join('');
+        
+        // As regras de @media no <style> cuidam do overlay.
+      }
+
+      // --- Função de Toggle ---
+      function showPlans(type) {
+        if (type === 'pessoas') {
+          btnPessoas.classList.add(...activeClasses);
+          btnPessoas.classList.remove(...inactiveClasses, 'bg-transparent');
+          btnEmpresas.classList.add(...inactiveClasses);
+          btnEmpresas.classList.remove(...activeClasses);
+        } else {
+          btnEmpresas.classList.add(...activeClasses);
+          btnEmpresas.classList.remove(...inactiveClasses, 'bg-transparent');
+          btnPessoas.classList.add(...inactiveClasses);
+          btnPessoas.classList.remove(...activeClasses);
+        }
+        renderPlans(type);
+      }
+    
+      // --- Inicialização ---
+      btnPessoas.onclick = () => showPlans('pessoas');
+      btnEmpresas.onclick = () => showPlans('empresas');
+      
+      // Define o estado inicial
+      showPlans('pessoas');
+
+    })(); // Fim da IIFE
+  </script>
+
+</section>
+<!-- FIM DA SEÇÃO DE PLANOS -->
+

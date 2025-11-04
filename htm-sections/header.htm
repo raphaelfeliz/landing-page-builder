@@ -1,0 +1,332 @@
+<meta charset="UTF-8">
+<!-- User-provided viewport meta tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header Ajustado</title>
+
+<style>
+    /* Basic reset and border-box sizing */
+    html {
+        box-sizing: border-box;
+        font-family: sans-serif;
+        scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+    }
+    *, *:before, *:after {
+        box-sizing: inherit;
+    }
+
+    /* Body styling is applied to a wrapper or body if standalone */
+    body, .component-wrapper {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ============================================== */
+    /* ZERO MARGIN/PADDING RESET (Modified) */
+    /* ============================================== */
+    /* Removed .nav li and !important */
+    #header-section,
+    .header,
+    .nav ul {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* REQ 1: Add 5px margin/padding to key elements */
+    .header .logo,
+    .header .nav,
+    .header .header-cta,
+    .header .hamburger-button {
+         margin: 0px;
+         padding: 0px;
+    }
+    .nav li {
+        margin: 0px;
+        padding: 0px;
+    }
+
+    /* Container Utility */
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 0rem;
+    }
+
+    /* Primary Button Style */
+    .btn-primary {
+        background: linear-gradient(90deg, #2563eb, #06b6d4);
+        color: white;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.25rem 1rem; 
+        font-size: 0.9rem; 
+        border-radius: 0.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        white-space: nowrap; /* Prevent button text from wrapping */
+    }
+    
+    /* ============================================== */
+    /* HEADER STYLES (Light & Thin) */
+    /* ============================================== */
+    .header {
+        background-color: rgba(255, 255, 255, 0.95);
+        border-bottom: 1px solid #e5e7eb;
+        padding: 0.25rem 0; 
+        margin: 0; 
+        position: relative; /* Crucial for positioning the mobile menu */
+        z-index: 20;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .header > .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    /* REQ 2: Apply 20/60/20 split and alignment for Desktop */
+    /* Order: logo > button > menu */
+    .header > .container > .logo {
+        width: 20%;
+        flex-basis: 20%;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center; 
+    }
+    .header > .container > .header-cta { /* Now in middle */
+        width: 20%;
+        flex-basis: 20%;
+        display: flex; 
+        justify-content: center; /* Was flex-end */
+        align-items: center; 
+    }
+    .header > .container > .nav { /* Now on right */
+        width: 60%;
+        flex-basis: 60%;
+        display: flex; 
+        justify-content: flex-end; /* Was center */
+    }
+
+
+    .logo-image {
+        height: 70px; 
+        max-width: 120px;
+        /* REQ 1: Remove default padding/margin from img itself */
+        padding: 0; 
+        margin: 0;
+    }
+
+    /* Desktop Navigation (Default) */
+    .nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1.25rem;
+        /* REQ 1: Remove default padding/margin */
+        padding: 0;
+        margin: 0;
+    }
+
+    .nav a {
+        color: #374151;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    .nav a:hover {
+        color: #2563eb; 
+    }
+
+    /* ============================================== */
+    /* HAMBURGER MENU STYLES */
+    /* ============================================== */
+    .hamburger-button {
+        display: none; /* Hidden on desktop */
+        background: none;
+        border: none;
+        cursor: pointer;
+        /* padding: 0.5rem; */ /* Handled by REQ 1 */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px; /* Space between lines */
+        z-index: 100;
+        height: 40px; /* Match logo height */
+        width: 40px;
+    }
+
+    .hamburger-button .line {
+        display: block;
+        width: 24px;
+        height: 3px;
+        background-color: #374151; /* Dark line color */
+        border-radius: 2px;
+        transition: all 0.3s ease-in-out;
+        /* REQ 1: Remove default padding/margin */
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Hamburger 'X' animation */
+    .hamburger-button.is-open .line:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger-button.is-open .line:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger-button.is-open .line:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+
+    /* ============================================== */
+    /* MOBILE RESPONSIVE STYLES */
+    /* ============================================== */
+    @media (max-width: 768px) {
+        
+        /* REQ 2: Reset 20/60/20 split for mobile */
+        /* *** FIX: Removed .header > .container > .nav from this rule *** */
+        .header > .container > .logo,
+        .header > .container > .header-cta {
+            width: auto;
+            flex-basis: auto;
+            display: block; /* Default block behavior */
+            justify-content: initial;
+            align-items: initial;
+        }
+
+        /* Show hamburger button */
+        .hamburger-button {
+            display: flex;
+        }
+
+        /* Hide desktop CTA */
+        .header-cta {
+            display: none;
+        }
+
+        /* Re-style .nav as a hidden mobile menu */
+        /* *** FIX: Increased specificity to match desktop rule *** */
+        .header > .container > .nav { 
+            /* REQ 1 & 2 Reset: Override margin/padding for dropdown */
+            margin: 0;
+            padding: 1rem !important; /* Use original mobile padding */
+            
+            /* Initial hidden state - this will now apply correctly */
+            display: none; 
+
+            /* Dropdown positioning */
+            position: absolute;
+            top: 100%; /* Position right below the header */
+            left: 0;
+            right: 0;
+            width: 100%;
+            
+            /* Appearance */
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        /* Style mobile menu links */
+        .nav ul {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            width: 100%;
+        }
+        .nav li {
+             width: 100%;
+             padding: 0; /* REQ 1 Reset: Use 0 padding for li */
+             margin: 0; /* REQ 1 Reset: Use 0 margin for li */
+        }
+        .nav a {
+            padding: 0.5rem 0.5rem; /* Make links easier to tap */
+            display: block;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        /* This class is toggled by JS to show the menu */
+        /* *** FIX: Increased specificity to match desktop rule *** */
+        .header > .container > .nav.is-open {
+            display: block; 
+        }
+    }
+</style>
+
+<section id="header-section">
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img 
+                    src="https://www.amildental.com.br/file/general/Amil_dental_Positiva_Colorida_RGB-01.png" 
+                    alt="AMIL Dental" 
+                    class="logo-image"
+                    onerror="this.style.display='none'; this.parentElement.innerHTML = '<h2>AMIL Dental</h2>';"
+                />
+            </div>
+            
+            <!-- HTML Order Changed: Button is now second -->
+            <div class="header-cta">
+                <button class="btn-primary">Planos e Valores</button>
+            </div>
+
+            <!-- HTML Order Changed: Nav is now third -->
+            <nav class="nav" id="mobile-nav">
+                <ul>
+                    <li><a href="#comece-agora">Início</a></li>
+                    <li><a href="#planos">Planos</a></li>
+                    <li><a href="#grandes-redes">Redes Parceiras</a></li>
+                </ul>
+            </nav>
+            
+            <button class="hamburger-button" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
+        </div>
+    </header>
+</section>
+
+<script>
+    // Self-executing function to avoid global scope pollution
+    (function() {
+        // Function to initialize the header script
+        function initHeader() {
+            // Find elements within the context of this script
+            const hamburgerBtn = document.getElementById("hamburger-btn");
+            const mobileNav = document.getElementById("mobile-nav");
+
+            if (hamburgerBtn && mobileNav) {
+                hamburgerBtn.addEventListener("click", () => {
+                    // Toggle 'is-open' class on both the button (for 'X' animation)
+                    // and the nav (to show/hide it)
+                    hamburgerBtn.classList.toggle("is-open");
+                    mobileNav.classList.toggle("is-open");
+
+                    // Update ARIA attribute for accessibility
+                    const isExpanded = hamburgerBtn.getAttribute("aria-expanded") === "true";
+                    hamburgerBtn.setAttribute("aria-expanded", !isExpanded);
+                });
+            }
+        }
+
+        // Run the script either on DOMContentLoaded (if loading standalone)
+        // or immediately (if embedded and DOM is already loaded)
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initHeader);
+        } else {
+            // DOM is already loaded
+            initHeader();
+        }
+    })();
+</script>
+
+

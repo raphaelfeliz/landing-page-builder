@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Ensures proper rendering and touch zooming on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview: Sobre a Amil Dental</title>
+    
+    <!-- Imports the "Inter" font family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Global Styles (from index.css) --- */
+        :root {
+          font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+          line-height: 1.5;
+          font-weight: 400;
+          color: #1f2937;
+          background-color: #ffffff;
+          font-synthesis: none;
+          text-rendering: optimizeLegibility;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          min-width: 320px;
+          min-height: 100vh;
+          color: #1f2937;
+          background-color: #ffffff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+          color: #1f2937;
+          font-weight: 600;
+        }
+
+        p {
+          color: #6b7280;
+          line-height: 1.6;
+        }
+        
+        /* --- Container Style (from App.css) --- */
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 2rem;
+        }
+
+        /* --- About Section Styles (from About.css) --- */
+        .about {
+          padding: 5rem 0;
+          background: #f9fafb;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .about-background {
+          position: absolute;
+          inset: 0;
+          /* Background image for the clinic */
+          background-image: url('https://www.arquiter.com.br/wp-content/uploads/2023/08/fachada-de-clinica-odontologica-moderna_3-1024x576.webp');
+          background-size: cover;
+          background-position: center;
+          opacity: 0.1;
+          filter: grayscale(50%);
+        }
+
+        .about-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to top, #f9fafb 0%, rgba(249, 250, 251, 0.9) 50%, rgba(249, 250, 251, 0.8) 100%);
+        }
+
+        .about .container {
+          position: relative;
+          z-index: 10;
+        }
+
+        .about-content {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: center;
+        }
+
+        .about-text {
+          /* Centered text by default, but content inside is aligned left */
+          text-align: left;
+        }
+
+        .about-title {
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: #1f2937;
+          margin-bottom: 2rem;
+          position: relative;
+        }
+
+        .about-highlight {
+          color: #2563eb;
+        }
+
+        .about-description {
+          font-size: 1.2rem;
+          color: #6b7280;
+          line-height: 1.6;
+          margin-bottom: 3rem;
+          max-width: 500px;
+          /* margin-left: auto; */ /* Removed auto margins for left-align */
+          /* margin-right: auto; */
+        }
+
+        .about-stats {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2rem;
+        }
+
+        .stat-item {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start; /* Changed to flex-start for left-align */
+          text-align: left; /* Changed to left-align */
+        }
+
+        .stat-icon {
+          width: 40px;
+          height: 40px;
+          color: #2563eb;
+          margin-bottom: 1rem;
+        }
+
+        .stat-number {
+          font-size: 2.5rem;
+          font-weight: 800;
+          color: #2563eb;
+          margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+          color: #6b7280;
+          font-weight: 500;
+          margin: 0;
+        }
+
+        /* --- Phone Mockup Styles --- */
+        .about-visual {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 500px;
+        }
+
+        .phone-mockup {
+          position: relative;
+          width: 280px;
+          height: 500px;
+          background: #111827;
+          border-radius: 45px;
+          padding: 16px;
+          box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .phone-camera {
+          position: absolute;
+          top: 24px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 12px;
+          height: 12px;
+          background: #374151;
+          border-radius: 50%;
+          z-index: 20;
+        }
+
+        .phone-screen {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          border-radius: 35px;
+          overflow: hidden;
+        }
+
+        .phone-screen-bg {
+          position: absolute;
+          inset: 0;
+        }
+
+        .phone-content {
+          position: relative;
+          z-index: 10;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          color: white;
+          padding: 24px;
+        }
+
+        .phone-logo {
+          position: absolute;
+          width: 100%;
+          padding: 0 48px;
+        }
+
+        .logo-img {
+          width: 100%;
+          height: auto;
+          object-fit: contain;
+        }
+
+        .phone-text {
+          font-size: 1.5rem;
+          font-weight: 700;
+          line-height: 1.2;
+        }
+
+        /* --- Keyframe Animations --- */
+
+        /* Gradient animation for the phone screen */
+        @keyframes animateGradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        .animate-gradient-screen {
+          background-size: 200% 200%;
+          background-image: linear-gradient(
+            120deg,  
+            #2563eb 0%,  
+            #7c3aed 33%,  
+            #c084fc 66%,  
+            #2563eb 100%
+          );
+          animation: animateGradient 8s ease infinite;
+        }
+
+        /* Phone content loop animations */
+        @keyframes appBootLoopLogo {
+          0%, 40% { opacity: 1; transform: scale(1); }
+          45%, 50% { opacity: 0; transform: scale(0.9); }
+          51%, 90% { opacity: 0; transform: scale(0.9); }
+          95%, 100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes appBootLoopText {
+          0%, 45% { opacity: 0; transform: translateY(10px); }
+          50%, 55% { opacity: 1; transform: translateY(0); }
+          56%, 90% { opacity: 1; transform: translateY(0); }
+          95%, 100% { opacity: 0; transform: translateY(-10px); }
+        }
+
+        .animate-app-logo {
+          animation: appBootLoopLogo 8s ease-in-out infinite;
+        }
+        .animate-app-text {
+          animation: appBootLoopText 8s ease-in-out infinite;
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 768px) {
+          .about {
+            padding: 3rem 0; /* Smaller padding on mobile */
+          }
+          
+          .about-content {
+            grid-template-columns: 1fr; /* Stack columns */
+            gap: 2rem; /* Reduce gap */
+            text-align: center; /* Center text on mobile */
+          }
+
+          .about-text {
+            text-align: center; /* Center all text content */
+          }
+
+          .about-description {
+            margin-left: auto;
+            margin-right: auto;
+          }
+
+          .stat-item {
+            align-items: center; /* Center stat items */
+            text-align: center;
+          }
+
+          .about-stats {
+             /* Show 3 columns, but they will be centered */
+            gap: 1.5rem;
+          }
+          
+          .about-title {
+            font-size: 2rem; /* Smaller title */
+          }
+          
+          .about-description {
+            font-size: 1rem; /* Smaller text */
+          }
+
+          .about-visual {
+            height: auto; /* Let phone size naturally */
+            margin-top: 2rem; /* Add space above phone */
+          }
+
+          .phone-mockup {
+            width: 240px; /* Smaller phone */
+            height: 426px; /* Maintain aspect ratio */
+            padding: 12px;
+            border-radius: 35px;
+          }
+
+          .phone-screen {
+            border-radius: 25px;
+          }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 
+      This is the complete "About" section.
+      It uses the styles defined in the <style> tag in the <head> to render.
+    -->
+    <section class="about" id="sobre">
+        <!-- Faint background image -->
+        <div class="about-background"></div>
+        <!-- Gradient overlay to fade the background -->
+        <div class="about-overlay"></div>
+        
+        <div class="container">
+            <div class="about-content">
+                
+                <!-- Left Column: Text Content -->
+                <div class="about-text">
+                    <h2 class="about-title">Sobre a <span class="about-highlight">Amil Dental</span></h2>
+                    <p class="about-description">Com mais de 20 anos no mercado, a Amil Dental é referência em planos odontológicos, oferecendo segurança, qualidade e inovação no cuidado com você e sua família.</p>
+                    
+                    <!-- Statistics section -->
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <!-- Icon: Users -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users stat-icon" aria-hidden="true">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            <h3 class="stat-number">1M+</h3>
+                            <p class="stat-label">Clientes Atendidos</p>
+                        </div>
+                        <div class="stat-item">
+                            <!-- Icon: Building -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2 stat-icon" aria-hidden="true">
+                                <path d="M10 12h4"></path>
+                                <path d="M10 8h4"></path>
+                                <path d="M14 21v-3a2 2 0 0 0-4 0v3"></path>
+                                <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path>
+                                <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+                            </svg>
+                            <h3 class="stat-number">5.000+</h3>
+                            <p class="stat-label">Rede Credenciada</p>
+                        </div>
+                        <div class="stat-item">
+                            <!-- Icon: Headset (Support) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-headset stat-icon" aria-hidden="true">
+                                <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path>
+                                <path d="M21 16v2a4 4 0 0 1-4 4h-5"></path>
+                            </svg>
+                            <h3 class="stat-number">24/7</h3>
+                            <p class="stat-label">Suporte Dedicado</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Phone Mockup Visual -->
+                <div class="about-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-camera"></div>
+                        <div class="phone-screen">
+                            <!-- Animated gradient background -->
+                            <div class="phone-screen-bg animate-gradient-screen"></div>
+                            <!-- Animated content (logo and text) -->
+                            <div class="phone-content">
+                                <div class="phone-logo animate-app-logo">
+                                    <img alt="Logo Amil" class="logo-img" 
+                                         src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amil_logo.svg/1200px-Amil_logo.svg.png"
+                                         onerror="this.src='https://placehold.co/400x150/ffffff/c084fc?text=Amil+Logo'">
+                                </div>
+                                <h3 class="phone-text animate-app-text">A Inovação no Cuidado Odontológico</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

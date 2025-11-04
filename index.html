@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - Built with Landing Page Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+<!-- START: header.htm -->
+
+<!-- User-provided viewport meta tag -->
+
+
+
+<style>
+    /* Basic reset and border-box sizing */
+    html {
+        box-sizing: border-box;
+        font-family: sans-serif;
+        scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+    }
+    *, *:before, *:after {
+        box-sizing: inherit;
+    }
+
+    /* Body styling is applied to a wrapper or body if standalone */
+    body, .component-wrapper {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ============================================== */
+    /* ZERO MARGIN/PADDING RESET (Modified) */
+    /* ============================================== */
+    /* Removed .nav li and !important */
+    #header-section,
+    .header,
+    .nav ul {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* REQ 1: Add 5px margin/padding to key elements */
+    .header .logo,
+    .header .nav,
+    .header .header-cta,
+    .header .hamburger-button {
+         margin: 0px;
+         padding: 0px;
+    }
+    .nav li {
+        margin: 0px;
+        padding: 0px;
+    }
+
+    /* Container Utility */
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 0rem;
+    }
+
+    /* Primary Button Style */
+    .btn-primary {
+        background: linear-gradient(90deg, #2563eb, #06b6d4);
+        color: white;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.25rem 1rem; 
+        font-size: 0.9rem; 
+        border-radius: 0.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        white-space: nowrap; /* Prevent button text from wrapping */
+    }
+    
+    /* ============================================== */
+    /* HEADER STYLES (Light & Thin) */
+    /* ============================================== */
+    .header {
+        background-color: rgba(255, 255, 255, 0.95);
+        border-bottom: 1px solid #e5e7eb;
+        padding: 0.25rem 0; 
+        margin: 0; 
+        position: relative; /* Crucial for positioning the mobile menu */
+        z-index: 20;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .header > .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    /* REQ 2: Apply 20/60/20 split and alignment for Desktop */
+    /* Order: logo > button > menu */
+    .header > .container > .logo {
+        width: 20%;
+        flex-basis: 20%;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center; 
+    }
+    .header > .container > .header-cta { /* Now in middle */
+        width: 20%;
+        flex-basis: 20%;
+        display: flex; 
+        justify-content: center; /* Was flex-end */
+        align-items: center; 
+    }
+    .header > .container > .nav { /* Now on right */
+        width: 60%;
+        flex-basis: 60%;
+        display: flex; 
+        justify-content: flex-end; /* Was center */
+    }
+
+
+    .logo-image {
+        height: 70px; 
+        max-width: 120px;
+        /* REQ 1: Remove default padding/margin from img itself */
+        padding: 0; 
+        margin: 0;
+    }
+
+    /* Desktop Navigation (Default) */
+    .nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1.25rem;
+        /* REQ 1: Remove default padding/margin */
+        padding: 0;
+        margin: 0;
+    }
+
+    .nav a {
+        color: #374151;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+
+    .nav a:hover {
+        color: #2563eb; 
+    }
+
+    /* ============================================== */
+    /* HAMBURGER MENU STYLES */
+    /* ============================================== */
+    .hamburger-button {
+        display: none; /* Hidden on desktop */
+        background: none;
+        border: none;
+        cursor: pointer;
+        /* padding: 0.5rem; */ /* Handled by REQ 1 */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px; /* Space between lines */
+        z-index: 100;
+        height: 40px; /* Match logo height */
+        width: 40px;
+    }
+
+    .hamburger-button .line {
+        display: block;
+        width: 24px;
+        height: 3px;
+        background-color: #374151; /* Dark line color */
+        border-radius: 2px;
+        transition: all 0.3s ease-in-out;
+        /* REQ 1: Remove default padding/margin */
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Hamburger 'X' animation */
+    .hamburger-button.is-open .line:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger-button.is-open .line:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger-button.is-open .line:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+
+    /* ============================================== */
+    /* MOBILE RESPONSIVE STYLES */
+    /* ============================================== */
+    @media (max-width: 768px) {
+        
+        /* REQ 2: Reset 20/60/20 split for mobile */
+        /* *** FIX: Removed .header > .container > .nav from this rule *** */
+        .header > .container > .logo,
+        .header > .container > .header-cta {
+            width: auto;
+            flex-basis: auto;
+            display: block; /* Default block behavior */
+            justify-content: initial;
+            align-items: initial;
+        }
+
+        /* Show hamburger button */
+        .hamburger-button {
+            display: flex;
+        }
+
+        /* Hide desktop CTA */
+        .header-cta {
+            display: none;
+        }
+
+        /* Re-style .nav as a hidden mobile menu */
+        /* *** FIX: Increased specificity to match desktop rule *** */
+        .header > .container > .nav { 
+            /* REQ 1 & 2 Reset: Override margin/padding for dropdown */
+            margin: 0;
+            padding: 1rem !important; /* Use original mobile padding */
+            
+            /* Initial hidden state - this will now apply correctly */
+            display: none; 
+
+            /* Dropdown positioning */
+            position: absolute;
+            top: 100%; /* Position right below the header */
+            left: 0;
+            right: 0;
+            width: 100%;
+            
+            /* Appearance */
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        /* Style mobile menu links */
+        .nav ul {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            width: 100%;
+        }
+        .nav li {
+             width: 100%;
+             padding: 0; /* REQ 1 Reset: Use 0 padding for li */
+             margin: 0; /* REQ 1 Reset: Use 0 margin for li */
+        }
+        .nav a {
+            padding: 0.5rem 0.5rem; /* Make links easier to tap */
+            display: block;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        /* This class is toggled by JS to show the menu */
+        /* *** FIX: Increased specificity to match desktop rule *** */
+        .header > .container > .nav.is-open {
+            display: block; 
+        }
+    }
+</style>
+
+<section id="header-section">
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img 
+                    src="https://www.amildental.com.br/file/general/Amil_dental_Positiva_Colorida_RGB-01.png" 
+                    alt="AMIL Dental" 
+                    class="logo-image"
+                    onerror="this.style.display='none'; this.parentElement.innerHTML = '<h2>AMIL Dental</h2>';"
+                />
+            </div>
+            
+            <!-- HTML Order Changed: Button is now second -->
+            <div class="header-cta">
+                <button class="btn-primary">Planos e Valores</button>
+            </div>
+
+            <!-- HTML Order Changed: Nav is now third -->
+            <nav class="nav" id="mobile-nav">
+                <ul>
+                    <li><a href="#comece-agora">Início</a></li>
+                    <li><a href="#planos">Planos</a></li>
+                    <li><a href="#grandes-redes">Redes Parceiras</a></li>
+                </ul>
+            </nav>
+            
+            <button class="hamburger-button" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
+        </div>
+    </header>
+</section>
+
+<script>
+    // Self-executing function to avoid global scope pollution
+    (function() {
+        // Function to initialize the header script
+        function initHeader() {
+            // Find elements within the context of this script
+            const hamburgerBtn = document.getElementById("hamburger-btn");
+            const mobileNav = document.getElementById("mobile-nav");
+
+            if (hamburgerBtn && mobileNav) {
+                hamburgerBtn.addEventListener("click", () => {
+                    // Toggle 'is-open' class on both the button (for 'X' animation)
+                    // and the nav (to show/hide it)
+                    hamburgerBtn.classList.toggle("is-open");
+                    mobileNav.classList.toggle("is-open");
+
+                    // Update ARIA attribute for accessibility
+                    const isExpanded = hamburgerBtn.getAttribute("aria-expanded") === "true";
+                    hamburgerBtn.setAttribute("aria-expanded", !isExpanded);
+                });
+            }
+        }
+
+        // Run the script either on DOMContentLoaded (if loading standalone)
+        // or immediately (if embedded and DOM is already loaded)
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initHeader);
+        } else {
+            // DOM is already loaded
+            initHeader();
+        }
+    })();
+</script>
+
+
+
+<!-- END: header.htm -->
+
+
+<!-- START: comece agora.htm -->
+<section id="hero-section" class="hero modern-hero">
+    
+  <!-- Background decorative elements --><div class="hero-bg-effect hero-bg-effect--top-left"></div>
+  
+  
+  <div class="container">
+  
+    <div class="hero-content">
+
+      <!-- Bloco 2: Conteúdo da Direita (Card) - MOVED TO LEFT --><div class="hero-visual animate-float">
+        <div class="hero-card">
+          <div class="hero-card-glow"></div>
+          <div class="hero-card-content">
+            <div class="hero-card-inner-glow"></div>
+
+            <div class="hero-image-container">
+              <div class="hero-shield animate-pulse-shield"></div>
+              <div class="hero-image-wrapper">
+                <img
+                  src="https://raw.githubusercontent.com/raphaelfeliz/landing-page-template_v1/main/public/media/sorria-novamente.gif"
+                  alt="Mulher sorrindo"
+                  class="hero-image"
+                  onerror="this.onerror=null; this.src='https://placehold.co/160x160/1F2937/E5E7EB?text=Amil'"
+                />
+              </div>
+            </div>
+
+            <h3 class="hero-card-title"><span id="rotating-treatment-text">Cáries</span></h3>
+            <p class="hero-card-subtitle">Proteção completa para seu sorriso.</p>
+
+            <div class="hero-progress-bars">
+              <div class="progress-bar progress-bar--primary">
+                 <div></div>
+              </div>
+              <div class="progress-bar progress-bar--secondary">
+                 <div></div>
+              </div>
+              <div class="progress-bar progress-bar--tertiary">
+                 <div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+      <!-- Bloco 1: Conteúdo da Esquerda (4 blocos empilhados) - MOVED TO RIGHT --><div class="hero-text">
+          
+          <!-- Bloco 1: Título --><h1 class="hero-title animate-fade-in-up">
+            <span class="hero-highlight">Amil Dental em 24h</span>
+            <br class="title-break"/> online e sem burocracia.
+          </h1>
+
+          <!-- Bloco 2: Subtítulos --><div class="hero-subtitles animate-fade-in-up">
+            <p class='sub-title'>
+              Veja List de Tratamentos <span class="hero-highlight-subtitle">com Início Imediato</span>
+            </p>
+            <p class="hero-description">
+              Seu tratamento está disponível em 24h? Descubra aqui!
+            </p>
+          </div>
+
+          <!-- Bloco 3: Botões --><div class="hero-buttons animate-fade-in-up">
+            <button class="btn btn-primary">
+              Consultar tratamento
+            </button>
+            <button class="btn btn-secondary">
+              <span class="button-content">
+                <span class="button-text">Começar a Usar</span>
+                <!-- Inline SVG for MoveRight --><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hero-icon">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Bloco 4: Selos de Confiança --><div class="hero-trust-badges animate-fade-in-up">
+            <div class="trust-badge">
+              <!-- Inline SVG for Check --><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="trust-icon">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Confiança Amil</span>
+            </div>
+            <div class="trust-badge">
+              <!-- Inline SVG for Check --><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="trust-icon">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Rede Nacional</span>
+            </div>
+          </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<style>
+    /* ============================================== */
+    /* 1. Main Hero Section
+    /* ============================================== */
+    .hero.modern-hero {
+      background: #111827;
+      color: white;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center; /* Center the container */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box; /* Ensures padding doesn't break layout */
+      padding: 1rem 2rem; /* Added padding */
+      min-height: 90vh;
+    }
+
+    /* Using .container from header template */
+    #hero-section .container {
+      width: 100%;
+      max-width: 1200px; /* Added max-width */
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ============================================== */
+    /* 2. Background Decorative Elements
+    /* ============================================== */
+    .hero-bg-effect {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(80px); /* Increased blur */
+      opacity: 0.25; /* Adjusted opacity */
+      z-index: 1;
+    }
+
+    .hero-bg-effect--top-left {
+      top: -300px;
+      left: -300px;
+      background: rgba(37, 99, 235, 0.4);
+    }
+
+    .hero-bg-effect--bottom-right {
+      bottom: -300px;
+      right: -300px;
+      background: rgba(6, 182, 212, 0.4);
+    }
+
+    .hero-bg-effect--bottom-left {
+      bottom: -300px;
+      left: -300px;
+      background: rgba(6, 182, 212, 0.4);
+    }
+
+    /* ============================================== */
+    /* 3. Hero Content Container (50/50 split)
+    /* ============================================== */
+    .hero-content {
+      display: flex;
+      flex-direction: row; /* This is the 50/50 horizontal split */
+      align-items: center; /* Vertically center both halves */
+      justify-content: center;
+      gap: 1rem; /* <-- CHANGED: Was 2rem, now 1rem for less space */
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ============================================== */
+    /* 4. Left Column: Text Content (4 stacked blocks)
+    /* ============================================== */
+    .hero-text {
+      flex: 1; /* Takes 50% of the space */
+      display: flex;
+      flex-direction: column;
+      justify-content: center; /* Vertically center the 4 blocks */
+      gap: 2rem; /* Space between the 4 blocks */
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: white;
+      margin: 0; /* Removed default margin */
+    }
+
+    .hero-highlight {
+      /* Highlight for the primary line of the title */
+      background: linear-gradient(135deg, #60a5fa, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Break line spacing for the title */
+    .hero-title .title-break {
+        display: none; /* Hide on desktop, just use the line break */
+    }
+
+    /* This is Block 2 */
+    .hero-subtitles {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem; /* Space between the two subtitle lines */
+    }
+
+    .sub-title {
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.4;
+      margin: 0;
+    }
+    
+    .hero-highlight-subtitle {
+      color: #06b6d4; /* The cyan color */
+      font-weight: 600;
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      color: #d1d5db;
+      line-height: 1.6;
+      max-width: 500px;
+      margin: 0; /* Removed default margin */
+    }
+
+    /* This is Block 3 */
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Shared button base */
+    .hero-buttons .btn {
+      padding: 0.9rem 1.8rem;
+      font-size: 1rem;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Primary button (matches header template .btn-primary) */
+    .hero-buttons .btn-primary {
+      background-color: #2563eb; 
+      color: white;
+      /* Ensuring it uses the gradient from template if available */
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+    }
+
+    .hero-buttons .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+      background-color: #3b82f6;
+    }
+
+    .hero-buttons .btn-secondary {
+      background: transparent;
+      color: #d1d5db;
+      border: 1px solid #374151; /* Subtle border */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-buttons .btn-secondary:hover {
+      background: #1F2937; /* Darker bg on hover */
+      color: white;
+      transform: translateY(-3px);
+      border-color: #4b5563;
+    }
+
+    .hero-icon {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-buttons .btn-secondary:hover .hero-icon {
+      transform: translateX(4px);
+    }
+
+    .button-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      height: 100%;
+    }
+
+    .button-text {
+      line-height: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    /* This is Block 4 */
+    .hero-trust-badges {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      color: #9ca3af;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .trust-icon {
+      width: 20px;
+      height: 20px;
+      color: #60a5fa; /* Blue checkmark */
+    }
+
+    /* ============================================== */
+    /* 5. Right Column: Visual Card
+    /* ============================================== */
+    .hero-visual {
+      flex: 1; /* Takes 50% of the space */
+      display: flex;
+      align-items: center; 
+      justify-content: center;
+      height: 100%;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 320px;
+      height: 450px;
+    }
+
+    .hero-card-glow {
+      position: absolute;
+      inset: -6px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      border-radius: 24px;
+      filter: blur(20px);
+      opacity: 0.3;
+      transition: opacity 0.5s ease;
+      z-index: 8;
+    }
+
+    .hero-card:hover .hero-card-glow {
+      opacity: 0.5;
+    }
+
+    /* --- 5a. Card Content --- */
+    .hero-card-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: rgba(31, 41, 55, 0.6);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      z-index: 9;
+    }
+
+    .hero-card-inner-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+      opacity: 0.5;
+      z-index: 10;
+    }
+
+    /* --- 5b. Card Image Area --- */
+    .hero-image-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      z-index: 11;
+    }
+
+    .hero-shield {
+      position: absolute;
+      inset: -10px; /* Made shield pulse bigger */
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      border-radius: 50%;
+      opacity: 0; /* Start invisible, pulse will show it */
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      /* Image border matches the glow border */
+      border: 4px solid #93c5fd; 
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      z-index: 10;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* --- 5c. Card Text & Progress --- */
+    .hero-card-title {
+      font-size: 1.75rem; /* Slightly larger */
+      font-weight: 600;
+      color: white;
+      margin-bottom: 0.5rem;
+      margin-top: 1rem;
+      z-index: 11;
+    }
+
+    .rotating-text {
+      opacity: 0; /* Start hidden */
+      transition: opacity 0.5s ease-in-out; /* Smooth fade */
+    }
+
+    .hero-card-subtitle {
+      color: #d1d5db;
+      text-align: center;
+      margin-bottom: 2.5rem; /* Increased margin */
+      z-index: 11;
+    }
+
+    .hero-progress-bars {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      z-index: 11;
+    }
+
+    .progress-bar {
+      height: 8px; /* Made bars thicker */
+      border-radius: 4px;
+      opacity: 1; /* Full opacity */
+      background-color: #4b5563; /* Base color for all */
+    }
+
+    /* Inner bar for progress */
+    .progress-bar > div {
+       height: 100%;
+       border-radius: 4px;
+    }
+
+    /* Adjusted to match image */
+    .progress-bar--primary > div {
+      width: 90%;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    }
+
+    .progress-bar--secondary > div {
+      width: 70%;
+      background: linear-gradient(90deg, #06b6d4, #67e8f9);
+    }
+
+    .progress-bar--tertiary > div {
+      width: 100%;
+      background: #4b5563; /* Kept gray for the full bar */
+    }
+
+    /* ============================================== */
+    /* 6. Animations
+    /* ============================================== */
+    
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(-10px);
+      }
+      50% {
+        transform: translateY(10px);
+      }
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Staggered delays for elements */
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    /* Direct child selectors for better staggering */
+    .hero-text > *:nth-child(1) { animation-delay: 0.1s; } /* Block 1: Title */
+    .hero-text > *:nth-child(2) { animation-delay: 0.2s; } /* Block 2: Subtitles */
+    .hero-text > *:nth-child(3) { animation-delay: 0.3s; } /* Block 3: Buttons */
+    .hero-text > *:nth-child(4) { animation-delay: 0.4s; } /* Block 4: Badges */
+    
+
+    @keyframes pulse-shield {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.3;
+      }
+      70% {
+        transform: scale(1.2);
+        opacity: 0.6;
+      }
+      100% {
+        transform: scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    .animate-pulse-shield {
+      animation: pulse-shield 2s ease-out infinite; 
+    }
+
+    /* ============================================== */
+    /* 7. Responsive Design
+    /* ============================================== */
+    @media (max-width: 1024px) {
+      .hero.modern-hero {
+        padding: 4rem 1rem;
+        min-height: auto;
+      }
+
+      /* Stack to a single column */
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+        align-items: center;
+      }
+      
+      .hero-text {
+        align-items: center; /* Center text content */
+        margin-top: 0;
+        order: 2; /* Text comes after card */
+      }
+
+      .hero-title {
+        font-size: 3rem;
+      }
+
+      .hero-visual {
+        padding-top: 0;
+        align-items: center; /* Center card */
+        order: 1; /* Move card to the top on mobile */
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero.modern-hero {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+      }
+      
+      .hero-title {
+        font-size: 2.2rem;
+      }
+      
+      .sub-title {
+        font-size: 1.25rem;
+      }
+      
+      .hero-description {
+        font-size: 1rem;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+        flex-direction: column; /* Stack buttons */
+        width: 100%;
+        max-width: 350px;
+      }
+
+      .hero-trust-badges {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .hero-bg-effect {
+        width: 300px;
+        height: 300px;
+      }
+      
+      .hero-card {
+        transform: scale(0.9); /* Scale down card a bit */
+      }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const hero = document.getElementById("hero-section");
+      if (!hero) return;
+      
+      console.log("Hero section loaded and ready:", hero);
+
+      // Rotating Treatments Logic
+      const rotatingTextElement = document.getElementById("rotating-treatment-text");
+      if (rotatingTextElement) {
+        const treatments = ["Cáries", "Canal", "Implante", "Extração", "Siso", "Prótese", "Limpeza", "Emergência"];
+        let currentIndex = 0;
+
+        function updateTreatmentText() {
+          rotatingTextElement.style.opacity = '0'; // Start fade out
+          setTimeout(() => {
+            rotatingTextElement.textContent = treatments[currentIndex];
+            rotatingTextElement.style.opacity = '1'; // Fade in
+            currentIndex = (currentIndex + 1) % treatments.length;
+          }, 500); // Wait for fade out, then change text and fade in
+        }
+
+        // Initial display
+        rotatingTextElement.textContent = treatments[currentIndex];
+        rotatingTextElement.style.opacity = '1';
+        currentIndex = (currentIndex + 1) % treatments.length;
+
+        setInterval(updateTreatmentText, 1250); // <-- CHANGED: Was 2500, now 1250ms for 2x speed
+      }
+    });
+</script>
+<!-- END: comece agora.htm -->
+
+
+<!-- START: planos.htm -->
+<!-- 
+  INÍCIO DA SEÇÃO DE PLANOS ODONTOLÓGICOS
+  Este bloco é autossuficiente e pode ser colado em qualquer página.
+-->
+
+<!-- 
+  DEPENDÊNCIAS
+  Carregadas aqui para garantir que a seção funcione de forma independente.
+-->
+<!-- 1. Tailwind CSS -->
+
+
+<!-- 2. Inter Font -->
+
+
+<!-- 3. Estilos Personalizados Essenciais -->
+<style>
+  /* Aplica a fonte Inter especificamente dentro desta seção 
+    para evitar conflito com a fonte principal do site.
+  */
+  #planos.font-sans,
+  #planos .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  /* Estilos personalizados para a imagem de destaque e overlay.
+  */
+  #planos .highlight-image-col {
+    background-image: url('https://www.kindpng.com/picc/m/30-305292_people-family-taking-photos-family-png-transparent-png.png');
+    background-size: cover;
+    background-position: center;
+    position: relative; 
+  }
+  #planos .highlight-image-overlay-adjusted {
+    background-image: linear-gradient(to top, rgba(17, 24, 39, 0.8), rgba(0,0,0,0)); /* Padrão móvel */
+  }
+  @media (min-width: 768px) {
+    #planos .highlight-image-overlay-adjusted {
+      background-image: linear-gradient(to left, rgba(17, 24, 39, 0.8), rgba(0,0,0,0)); /* Desktop */
+    }
+  }
+</style>
+
+<!-- Definição do Ícone de Checkmark (necessário para os cartões) -->
+<svg aria-hidden="true" style="display: none;">
+  <symbol id="icon-check" viewBox="0 0 20 20" fill="currentColor">
+    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+  </symbol>
+</svg>
+
+<!-- 
+  SEÇÃO PRINCIPAL DOS PLANOS
+  A classe bg-[#111827] (fundo escuro) foi movida para cá.
+-->
+<section id="planos" class="options-section relative w-full text-white py-16 md:py-24 overflow-hidden font-sans bg-[#111827]">
+  
+  <!-- Efeito de Fundo Sutil -->
+  <div class="options-bg-effect absolute inset-0 m-auto w-2/3 h-2/3 bg-blue-900/20 blur-[150px] rounded-full -z-0"></div>
+
+  <!-- Container de Conteúdo Centralizado -->
+  <div class="options-container relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- 1. Header -->
+    <header class="options-header text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+      <p class="options-subtitle text-sm font-semibold uppercase tracking-wider text-[#22d3ee] mb-2">
+        Nossos Planos
+      </p>
+      <h2 class="options-title text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+        Escolha a proteção ideal para seu sorriso.
+      </h2>
+      <p class="options-description text-lg text-[#d1d5db]">
+        Dos cuidados essenciais aos tratamentos estéticos mais avançados, temos o plano perfeito para você, sua família ou sua empresa.
+      </p>
+    </header>
+
+    <!-- 2. Toggle Buttons -->
+    <div class="options-toggle flex justify-center items-center bg-gray-900/70 border border-gray-700 rounded-full p-1.5 max-w-xs sm:max-w-sm mx-auto mb-12 lg:mb-16">
+      <button id="btn-pessoas"
+        class="toggle-button w-1/2 py-2 px-4 rounded-full text-sm md:text-base font-semibold transition-all duration-300"
+        onclick="showPlans('pessoas')">
+        Para Pessoas
+      </button>
+      <button id="btn-empresas"
+        class="toggle-button w-1/2 py-2 px-4 rounded-full text-sm md:text-base font-semibold transition-all duration-300"
+        onclick="showPlans('empresas')">
+        Para Empresas
+      </button>
+    </div>
+
+    <!-- 
+      DYNAMIC CONTENT WRAPPER
+      Esta seção será populada pelo JavaScript.
+    -->
+    <div id="plans-wrapper">
+
+      <!-- 3. Highlighted Plan Container -->
+      <div id="highlight-container" class="relative mb-8">
+        <!-- O plano em destaque será injetado aqui -->
+      </div>
+
+      <!-- 4. Disclaimer -->
+      <p class="options-disclaimer text-xs text-[#6b7280] text-center max-w-lg mx-auto mb-12 lg:mb-16">
+        † Valores "a partir de" baseados em revendedores e podem variar por localidade, forma de pagamento ou condições específicas. Verifique o contrato.
+      </p>
+
+      <!-- 5. Other Plans Grid -->
+      <!-- Grid Title -->
+      <h3 id="grid-title" class="options-grid-title text-2xl md:text-3xl font-bold text-white text-center mb-8">
+        <!-- O título do grid será injetado aqui -->
+      </h3>
+
+      <!-- Grid -->
+      <div id="options-grid-container" class="options-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <!-- Outros planos serão injetados aqui -->
+      </div>
+
+    </div>
+    <!-- END DYNAMIC CONTENT WRAPPER -->
+
+
+  </div> <!-- End .options-container -->
+
+
+  <!-- JavaScript para a Funcionalidade de Toggle (essencial para a seção) -->
+  <script>
+    // --- 1. ARMAZENAMENTO DE DADOS DOS PLANOS ---
+    const allPlans = {
+      // --- Planos para Pessoas ---
+      pessoas: {
+        highlight: {
+          name: "DENTAL 205",
+          subtitle: "Nacional / Pessoas físicas ou familiares",
+          imageText: "nacional | pessoa física | familiares",
+          price: "42,50",
+          priceNote: "(p/ 3+ pessoas)",
+          tag: "Lista de Tratamentos com início em 24h",
+          features: [
+            "Consultas, limpas, radiografias",
+            "Extração de siso e tratamento de canal",
+            "Documentação ortodontica básica"
+          ]
+        },
+        grid: [
+          { name: "DENTAL KIDS K25", subtitle: "Nacional / Crianças de 0 a 13 anos", price: "32,89", features: ["Cobertura clínica para infância", "Consultas de rotina e aplicação de flúor", "Focado em prevenção"] },
+          { name: "E50 – Clareamento", subtitle: "Nacional / Linha estética", price: "75,94", features: ["Cobertura clínica básica", "Clareamento dental (gel + moldeiras)"] },
+          { name: "E80 – Ortodontia", subtitle: "Nacional / Linha estética - ortodontia", price: "99,11", features: ["Cobertura clínica completa", "Instalação e manutenção de aparelho", "Clareamento incluso"] },
+          { name: "E90 – Prótese Estética", subtitle: "Nacional / Linha estética - próteses", price: "166,87", features: ["Cobertura clínica completa", "Próteses fixas e móveis", "Facetas e coroas em porcelana", "Clareamento"] },
+          { name: "E170 – Orto + Prótese", subtitle: "Nacional / Linha estética premium", price: "187,77", features: ["Ortodontia completa", "Prótese estética (coroas, facetas)", "Clareamento"] }
+        ]
+      },
+      // --- Planos para Empresas ---
+      empresas: {
+        highlight: {
+          name: "DENTAL 205",
+          subtitle: "Nacional / De 2 a 99 vidas | Clássico",
+          imageText: "Nacional / De 2 a 99 vidas | Clássico",
+          price: "20,90",
+          priceNote: null, // Sem nota de preço
+          tag: null, // Sem tag especial
+          features: [
+            "Documentação ortodôntica",
+            "Extração de dente do siso",
+            "Tratamento de canal",
+            "+200 procedimentos"
+          ]
+        },
+        grid: [
+          { name: "CLAREAMENTO E50", subtitle: "Regional / De 2 a 99 vidas | Estético", price: "33,27", features: ["Clareamento", "Documentação ortodôntica", "Tratamento de canal", "+210 procedimentos"] },
+          { name: "PRÓTESE CLÍNICA E60", subtitle: "Nacional / De 2 a 99 vidas | Estético", price: "56,90", features: ["Clareamento (gel + moldeira)", "“Ponte Móvel” e dentadura", "Placa de bruxismo", "+230 procedimentos"] },
+          { name: "ORTODONTIA E80", subtitle: "Nacional / De 2 a 99 vidas | Estético", price: "59,70", features: ["Clareamento (gel + moldeira)", "Documentação ortodôntica", "Aparelho fixo metálico", "+270 procedimentos"] },
+          { name: "PRÓTESE ESTÉTICA E90", subtitle: "Nacional / De 2 a 99 vidas | Estético", price: "67,70", features: ["Clareamento (gel + moldeira)", "“Ponte Móvel” e dentadura", "Próteses em resina e cerâmica", "+250 procedimentos"] },
+          { name: "ORTO + PRÓTESE E170", subtitle: "Nacional / De 2 a 99 vidas | Estético", price: "93,07", features: ["Clareamento (gel + moldeira)", "Aparelho fixo metálico", "Próteses em resina e cerâmica", "+300 procedimentos"] },
+          { name: "DENTAL P1500", subtitle: "Nacional / De 4 a 99 vidas | Premium", price: "71,57", features: ["Clareamento (gel + moldeira)", "Tomografia", "Placa de bruxismo", "+230 procedimentos"] },
+          { name: "DENTAL P2500", subtitle: "Nacional / De 4 a 99 vidas | Premium", price: "131,02", features: ["Clareamento (gel + moldeira)", "Aparelho fixo metálico", "“Ponte Fixa” e coroas", "+350 procedimentos"] },
+          { name: "DENTAL P6500", subtitle: "Nacional / De 4 a 99 vidas | Premium", price: "145,21", features: ["Clareamento a LASER", "Aparelho fixo estético", "Faceta e onlay em porcelana", "+360 procedimentos"] },
+          { name: "DENTAL P7500", subtitle: "Nacional / De 4 a 99 vidas | Premium", price: "339,27", features: ["Clareamento a LASER", "Aparelho fixo metálico", "Implante e próteses", "+390 procedimentos"] }
+        ]
+      }
+    };
+
+    // --- 2. FUNÇÕES E LÓGICA DE TOGGLE ---
+    // Envolve tudo em uma IIFE (Immediately Invoked Function Expression)
+    // para evitar poluir o escopo global e garantir que o script 
+    // encontre os elementos corretos dentro DESTA seção.
+    (function() {
+      // Assegura que o script não execute até que o DOM esteja pronto
+      // E que ele só rode UMA VEZ.
+      if (document.getElementById('planos').dataset.initialized) {
+        return;
+      }
+      
+      const section = document.getElementById('planos');
+      if (!section) return;
+
+      const btnPessoas = section.querySelector('#btn-pessoas');
+      const btnEmpresas = section.querySelector('#btn-empresas');
+      const highlightContainer = section.querySelector('#highlight-container');
+      const gridTitle = section.querySelector('#grid-title');
+      const gridContainer = section.querySelector('#options-grid-container');
+
+      if (!btnPessoas || !btnEmpresas || !highlightContainer || !gridTitle || !gridContainer) {
+        console.error("Erro: Não foi possível inicializar a seção de planos. Elementos-chave não encontrados.");
+        return;
+      }
+
+      // Marca a seção como inicializada
+      section.dataset.initialized = 'true';
+
+      const activeClasses = ['bg-gradient-to-r', 'from-blue-500', 'to-cyan-400', 'text-white', 'shadow-md'];
+      const inactiveClasses = ['text-gray-300', 'hover:bg-gray-700', 'bg-transparent'];
+
+      // --- Funções de Template ---
+
+      function createFeatureList(features, iconSize = 'small') {
+        const iconClass = (iconSize === 'large')
+          ? "w-5 h-5 text-[#22d3ee] mr-3 flex-shrink-0 mt-1"
+          : "w-4 h-4 text-[#22d3ee] mr-2 flex-shrink-0 mt-1";
+        
+        return features.map(feature => `
+          <li class="flex items-start">
+            <svg class="${iconClass}" fill="currentColor" viewBox="0 0 20 20">
+              <use href="#icon-check"></use>
+            </svg>
+            <span class="text-[#d1d5db]">${feature}</span>
+          </li>
+        `).join('');
+      }
+
+      function createHighlightCard(plan) {
+        const priceNoteHTML = plan.priceNote ? `<p class="text-sm text-gray-400 mb-2">${plan.priceNote}</p>` : '';
+        const tagHTML = plan.tag ? `<span class="text-sm font-semibold text-blue-200 bg-blue-800/50 px-3 py-1 rounded-full w-fit mb-4">${plan.tag}</span>` : '';
+        
+        return `
+          <div class="highlight-badge absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 md:left-auto md:right-6 md:translate-x-0 z-20 px-4 py-1.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full whitespace-nowrap">
+            Mais Recomendado
+          </div>
+          <div class="highlight-card group relative z-10 bg-gray-800/60 backdrop-blur-lg border border-blue-500/50 rounded-2xl overflow-hidden">
+            <div class="highlight-grid grid grid-cols-1 md:grid-cols-2">
+              <div class="highlight-image-col relative w-full h-64 md:h-auto rounded-t-2xl md:rounded-tr-none md:rounded-l-2xl overflow-hidden">
+                <div class="highlight-image-overlay-adjusted absolute inset-0"></div>
+                <div class="absolute bottom-4 left-4 right-4 text-white md:left-8 md:right-8 md:bottom-8 z-10">
+                  <div class="bg-black/40 p-3 rounded-lg inline-block">
+                    <p class="font-bold text-lg md:text-2xl text-cyan-300">${plan.name}</p>
+                    <p class="text-sm md:text-base text-gray-200">${plan.imageText}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="highlight-text-col p-8 md:p-12 flex flex-col">
+                <h3 class="text-2xl font-bold text-white">${plan.name}</h3>
+                <p class="text-base text-blue-300/80 mb-4">${plan.subtitle}</p>
+                <div class="price-amount text-5xl md:text-6xl font-extrabold text-white my-2">
+                  R$ ${plan.price} <span class="text-xl font-normal text-gray-300">/mês</span>
+                </div>
+                ${priceNoteHTML}
+                ${tagHTML}
+                <ul class="features-list space-y-3 my-6 flex-grow">
+                  ${createFeatureList(plan.features, 'large')}
+                </ul>
+                <a href="#" class="cta-button cta-button-highlight block w-full mt-auto bg-[#374151] text-white font-semibold py-3 px-6 rounded-lg text-center transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:to-cyan-400 group-hover:shadow-lg group-hover:shadow-blue-500/30">
+                  Contratar Agora
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function createPlanCard(plan) {
+        return `
+          <div class="plan-card group bg-gray-800/60 backdrop-blur-lg border border-white/20 rounded-2xl p-8 flex flex-col transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/30">
+            <div class="plan-card-content flex-grow">
+              <h4 class="text-xl font-bold text-white">${plan.name}</h4>
+              <p class="text-sm text-blue-300/80 mb-3">${plan.subtitle}</p>
+              <div class="text-2xl font-bold text-white my-2">
+                R$ ${plan.price} <span class="text-base font-normal text-gray-300">/mês</span>
+              </div>
+              <ul class="space-y-2 my-4 text-sm">
+                ${createFeatureList(plan.features, 'small')}
+              </ul>
+            </div>
+            <a href="#" class="cta-button cta-button-standard block w-full mt-8 bg-[#374151] text-white font-semibold py-3 px-6 rounded-lg text-center transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:to-cyan-400 group-hover:shadow-lg group-hover:shadow-blue-500/30">
+              Contratar Agora
+            </a>
+          </div>
+        `;
+      }
+
+      // --- Função de Renderização ---
+      function renderPlans(type) {
+        const data = allPlans[type];
+        if (!data) return;
+
+        highlightContainer.innerHTML = createHighlightCard(data.highlight);
+        gridTitle.innerText = (type === 'pessoas') ? 'Outras Opções de Planos' : 'Outras Opções para Empresas';
+        gridContainer.innerHTML = data.grid.map(createPlanCard).join('');
+        
+        // As regras de @media no <style> cuidam do overlay.
+      }
+
+      // --- Função de Toggle ---
+      function showPlans(type) {
+        if (type === 'pessoas') {
+          btnPessoas.classList.add(...activeClasses);
+          btnPessoas.classList.remove(...inactiveClasses, 'bg-transparent');
+          btnEmpresas.classList.add(...inactiveClasses);
+          btnEmpresas.classList.remove(...activeClasses);
+        } else {
+          btnEmpresas.classList.add(...activeClasses);
+          btnEmpresas.classList.remove(...inactiveClasses, 'bg-transparent');
+          btnPessoas.classList.add(...inactiveClasses);
+          btnPessoas.classList.remove(...activeClasses);
+        }
+        renderPlans(type);
+      }
+    
+      // --- Inicialização ---
+      btnPessoas.onclick = () => showPlans('pessoas');
+      btnEmpresas.onclick = () => showPlans('empresas');
+      
+      // Define o estado inicial
+      showPlans('pessoas');
+
+    })(); // Fim da IIFE
+  </script>
+
+</section>
+<!-- FIM DA SEÇÃO DE PLANOS -->
+
+
+<!-- END: planos.htm -->
+
+
+<!-- START: grandes redes.htm -->
+<!DOCTYPE html>
+<html>
+<head>
+    
+    
+    
+    
+    <!-- Carrega o Tailwind CSS via CDN -->
+    
+    <!-- Carrega a fonte Inter do Google Fonts -->
+    
+    
+    
+    <script>
+      // Configura o Tailwind para usar a fonte 'Inter'
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+          }
+        }
+      }
+    </script>
+    
+    <style type="text/tailwindcss">
+      /* Define a fonte base e um fundo claro para a página */
+      body {
+        @apply font-sans bg-gray-50 antialiased;
+      }
+    </style>
+</head>
+<body class="text-gray-900">
+
+  <!-- 
+    ================================================================================
+    SEÇÃO REDES PARCEIRAS (TEMA CLARO REDESENHADO)
+    ================================================================================
+  --><section id="grandes-redes" class="relative font-sans bg-gradient-to-b from-white to-blue-50 py-16 md:py-24 overflow-hidden">
+    <!-- Efeito de brilho de fundo sutil --><div class="absolute top-0 left-1/2 -translate-x-1/2 w-[100rem] h-[100rem] bg-blue-100/50 rounded-full blur-[150px] -z-0" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Cabeçalho da Seção --><header class="text-center mb-12 lg:mb-16">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900">
+          Você usa Amil nas 
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">grandes redes</span>
+        </h2>
+      </header>
+      
+      <!-- Grid de Logos (Mobile-first) --><div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        
+        <!-- Card 1: OdontoCompany --><div class="group bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden
+                    transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/20">
+          
+          <!-- Seção Superior do Logo (Fundo Branco) --><div class="flex items-center justify-center p-8 h-40 bg-white">
+            <img class="object-contain h-full w-auto" 
+                 src="https://images.seeklogo.com/logo-png/44/2/odonto-company-logo-png_seeklogo-444750.png" 
+                 alt="Logo OdontoCompany"
+                 loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <!-- Fallback de texto --><span class="hidden text-3xl font-semibold text-gray-800">OdontoCompany</span>
+          </div>
+          
+          <!-- Seção Inferior dos Números (Altura Reduzida) --><div class="flex flex-col justify-center text-center p-6 bg-white border-t border-gray-100 h-32">
+            <span class="text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
+              +1400
+            </span>
+            <span class="text-xl font-medium text-gray-700 tracking-tight">
+              unidades
+            </span>
+          </div>
+        </div>
+        
+        <!-- Card 2: Sorridents --><div class="group bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden
+                    transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/20">
+          
+          <!-- Seção Superior do Logo (Fundo Branco) --><div class="flex items-center justify-center p-8 h-40 bg-white">
+            <img class="object-contain h-full w-auto" 
+                 src="https://franquias360.com.br/wp-content/uploads/2024/08/franquia-sorridents-logo.jpg" 
+                 alt="Logo Sorridents"
+                 loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <!-- Fallback de texto --><span class="hidden text-3xl font-semibold text-gray-800">Sorridents</span>
+          </div>
+          
+          <!-- Seção Inferior dos Números (Altura Reduzida) --><div class="flex flex-col justify-center text-center p-6 bg-white border-t border-gray-100 h-32">
+            <span class="text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
+              +500
+            </span>
+            <span class="text-xl font-medium text-gray-700 tracking-tight">
+              unidades
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- FIM DA SEÇÃO REDES PARCEIRAS -->
+<!-- END: grandes redes.htm -->
+
+
+<!-- START: amil dental.htm -->
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <!-- Ensures proper rendering and touch zooming on mobile devices -->
+    
+    
+    
+    <!-- Imports the "Inter" font family -->
+    
+    
+    
+
+    <style>
+        /* --- Global Styles (from index.css) --- */
+        :root {
+          font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+          line-height: 1.5;
+          font-weight: 400;
+          color: #1f2937;
+          background-color: #ffffff;
+          font-synthesis: none;
+          text-rendering: optimizeLegibility;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          min-width: 320px;
+          min-height: 100vh;
+          color: #1f2937;
+          background-color: #ffffff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+          color: #1f2937;
+          font-weight: 600;
+        }
+
+        p {
+          color: #6b7280;
+          line-height: 1.6;
+        }
+        
+        /* --- Container Style (from App.css) --- */
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 2rem;
+        }
+
+        /* --- About Section Styles (from About.css) --- */
+        .about {
+          padding: 5rem 0;
+          background: #f9fafb;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .about-background {
+          position: absolute;
+          inset: 0;
+          /* Background image for the clinic */
+          background-image: url('https://www.arquiter.com.br/wp-content/uploads/2023/08/fachada-de-clinica-odontologica-moderna_3-1024x576.webp');
+          background-size: cover;
+          background-position: center;
+          opacity: 0.1;
+          filter: grayscale(50%);
+        }
+
+        .about-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to top, #f9fafb 0%, rgba(249, 250, 251, 0.9) 50%, rgba(249, 250, 251, 0.8) 100%);
+        }
+
+        .about .container {
+          position: relative;
+          z-index: 10;
+        }
+
+        .about-content {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: center;
+        }
+
+        .about-text {
+          /* Centered text by default, but content inside is aligned left */
+          text-align: left;
+        }
+
+        .about-title {
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: #1f2937;
+          margin-bottom: 2rem;
+          position: relative;
+        }
+
+        .about-highlight {
+          color: #2563eb;
+        }
+
+        .about-description {
+          font-size: 1.2rem;
+          color: #6b7280;
+          line-height: 1.6;
+          margin-bottom: 3rem;
+          max-width: 500px;
+          /* margin-left: auto; */ /* Removed auto margins for left-align */
+          /* margin-right: auto; */
+        }
+
+        .about-stats {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2rem;
+        }
+
+        .stat-item {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start; /* Changed to flex-start for left-align */
+          text-align: left; /* Changed to left-align */
+        }
+
+        .stat-icon {
+          width: 40px;
+          height: 40px;
+          color: #2563eb;
+          margin-bottom: 1rem;
+        }
+
+        .stat-number {
+          font-size: 2.5rem;
+          font-weight: 800;
+          color: #2563eb;
+          margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+          color: #6b7280;
+          font-weight: 500;
+          margin: 0;
+        }
+
+        /* --- Phone Mockup Styles --- */
+        .about-visual {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 500px;
+        }
+
+        .phone-mockup {
+          position: relative;
+          width: 280px;
+          height: 500px;
+          background: #111827;
+          border-radius: 45px;
+          padding: 16px;
+          box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .phone-camera {
+          position: absolute;
+          top: 24px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 12px;
+          height: 12px;
+          background: #374151;
+          border-radius: 50%;
+          z-index: 20;
+        }
+
+        .phone-screen {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          border-radius: 35px;
+          overflow: hidden;
+        }
+
+        .phone-screen-bg {
+          position: absolute;
+          inset: 0;
+        }
+
+        .phone-content {
+          position: relative;
+          z-index: 10;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          color: white;
+          padding: 24px;
+        }
+
+        .phone-logo {
+          position: absolute;
+          width: 100%;
+          padding: 0 48px;
+        }
+
+        .logo-img {
+          width: 100%;
+          height: auto;
+          object-fit: contain;
+        }
+
+        .phone-text {
+          font-size: 1.5rem;
+          font-weight: 700;
+          line-height: 1.2;
+        }
+
+        /* --- Keyframe Animations --- */
+
+        /* Gradient animation for the phone screen */
+        @keyframes animateGradient {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        .animate-gradient-screen {
+          background-size: 200% 200%;
+          background-image: linear-gradient(
+            120deg,  
+            #2563eb 0%,  
+            #7c3aed 33%,  
+            #c084fc 66%,  
+            #2563eb 100%
+          );
+          animation: animateGradient 8s ease infinite;
+        }
+
+        /* Phone content loop animations */
+        @keyframes appBootLoopLogo {
+          0%, 40% { opacity: 1; transform: scale(1); }
+          45%, 50% { opacity: 0; transform: scale(0.9); }
+          51%, 90% { opacity: 0; transform: scale(0.9); }
+          95%, 100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes appBootLoopText {
+          0%, 45% { opacity: 0; transform: translateY(10px); }
+          50%, 55% { opacity: 1; transform: translateY(0); }
+          56%, 90% { opacity: 1; transform: translateY(0); }
+          95%, 100% { opacity: 0; transform: translateY(-10px); }
+        }
+
+        .animate-app-logo {
+          animation: appBootLoopLogo 8s ease-in-out infinite;
+        }
+        .animate-app-text {
+          animation: appBootLoopText 8s ease-in-out infinite;
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 768px) {
+          .about {
+            padding: 3rem 0; /* Smaller padding on mobile */
+          }
+          
+          .about-content {
+            grid-template-columns: 1fr; /* Stack columns */
+            gap: 2rem; /* Reduce gap */
+            text-align: center; /* Center text on mobile */
+          }
+
+          .about-text {
+            text-align: center; /* Center all text content */
+          }
+
+          .about-description {
+            margin-left: auto;
+            margin-right: auto;
+          }
+
+          .stat-item {
+            align-items: center; /* Center stat items */
+            text-align: center;
+          }
+
+          .about-stats {
+             /* Show 3 columns, but they will be centered */
+            gap: 1.5rem;
+          }
+          
+          .about-title {
+            font-size: 2rem; /* Smaller title */
+          }
+          
+          .about-description {
+            font-size: 1rem; /* Smaller text */
+          }
+
+          .about-visual {
+            height: auto; /* Let phone size naturally */
+            margin-top: 2rem; /* Add space above phone */
+          }
+
+          .phone-mockup {
+            width: 240px; /* Smaller phone */
+            height: 426px; /* Maintain aspect ratio */
+            padding: 12px;
+            border-radius: 35px;
+          }
+
+          .phone-screen {
+            border-radius: 25px;
+          }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 
+      This is the complete "About" section.
+      It uses the styles defined in the <style> tag in the <head> to render.
+    -->
+    <section class="about" id="sobre">
+        <!-- Faint background image -->
+        <div class="about-background"></div>
+        <!-- Gradient overlay to fade the background -->
+        <div class="about-overlay"></div>
+        
+        <div class="container">
+            <div class="about-content">
+                
+                <!-- Left Column: Text Content -->
+                <div class="about-text">
+                    <h2 class="about-title">Sobre a <span class="about-highlight">Amil Dental</span></h2>
+                    <p class="about-description">Com mais de 20 anos no mercado, a Amil Dental é referência em planos odontológicos, oferecendo segurança, qualidade e inovação no cuidado com você e sua família.</p>
+                    
+                    <!-- Statistics section -->
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <!-- Icon: Users -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users stat-icon" aria-hidden="true">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                            <h3 class="stat-number">1M+</h3>
+                            <p class="stat-label">Clientes Atendidos</p>
+                        </div>
+                        <div class="stat-item">
+                            <!-- Icon: Building -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2 stat-icon" aria-hidden="true">
+                                <path d="M10 12h4"></path>
+                                <path d="M10 8h4"></path>
+                                <path d="M14 21v-3a2 2 0 0 0-4 0v3"></path>
+                                <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path>
+                                <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+                            </svg>
+                            <h3 class="stat-number">5.000+</h3>
+                            <p class="stat-label">Rede Credenciada</p>
+                        </div>
+                        <div class="stat-item">
+                            <!-- Icon: Headset (Support) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-headset stat-icon" aria-hidden="true">
+                                <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path>
+                                <path d="M21 16v2a4 4 0 0 1-4 4h-5"></path>
+                            </svg>
+                            <h3 class="stat-number">24/7</h3>
+                            <p class="stat-label">Suporte Dedicado</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Phone Mockup Visual -->
+                <div class="about-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-camera"></div>
+                        <div class="phone-screen">
+                            <!-- Animated gradient background -->
+                            <div class="phone-screen-bg animate-gradient-screen"></div>
+                            <!-- Animated content (logo and text) -->
+                            <div class="phone-content">
+                                <div class="phone-logo animate-app-logo">
+                                    <img alt="Logo Amil" class="logo-img" 
+                                         src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Amil_logo.svg/1200px-Amil_logo.svg.png"
+                                         onerror="this.src='https://placehold.co/400x150/ffffff/c084fc?text=Amil+Logo'">
+                                </div>
+                                <h3 class="phone-text animate-app-text">A Inovação no Cuidado Odontológico</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+<!-- END: amil dental.htm -->
+
+
+<!-- START: diferenciais.htm -->
+<!DOCTYPE html>
+<html>
+<head>
+    
+    
+    
+    <!-- Carrega o Tailwind CSS via CDN para classes utilitárias -->
+    
+    
+    <!-- Estilos Customizados para Glassmorphism, Gradientes e Animações -->
+    <style>
+        /* Efeitos de fundo com gradiente e blur */
+        .hero-bg-effect {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            opacity: 0.2;
+        }
+
+        /* Estilo "Glassmorphism" para os cards */
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Efeito de brilho no hover (pseudo-elemento) */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            /* NOVO GRADIENTE: tons mais claros de azul e um roxo/magenta */
+            background: linear-gradient(135deg, #a1e3ff, #a1bbff, #caa1ff);
+            z-index: -1;
+            filter: blur(15px);
+            opacity: 0;
+            border-radius: 1rem; /* rounded-2xl equivalent */
+            transition: opacity 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card:hover::before {
+            opacity: 0.7;
+        }
+
+        /* Animação de fade-in-up (com delays sequenciais) */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+
+        /* Definições de Delay (Tailwind não suporta indexação, então usamos classes separadas) */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+        .delay-7 { animation-delay: 0.7s; }
+        .delay-8 { animation-delay: 0.8s; }
+        .delay-9 { animation-delay: 0.9s; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased">
+    
+    <!-- Seção Principal -->
+    <section id="diferenciais" class="relative py-20 sm:py-28 overflow-hidden">
+        
+        <!-- Efeitos de Fundo Blur -->
+        <div class="hero-bg-effect bg-blue-600" style="top: -20%; left: -100px;"></div>
+        <div class="hero-bg-effect bg-cyan-500" style="bottom: -20%; right: -100px;"></div>
+
+        <!-- Container do Conteúdo -->
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
+
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16 animate-fade-in-up delay-1">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
+                    Nossos
+                    <!-- Destaque em gradiente -->
+                    <span class="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+                        Diferenciais
+                    </span>
+                </h2>
+                <p class="text-lg sm:text-xl text-gray-600">
+                    Conheça os benefícios exclusivos que oferecemos para cuidar da sua saúde
+                </p>
+            </div>
+
+            <!-- Grid de Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- Card 1: Rede Credenciada -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-3">
+                    <div class="mb-4 text-4xl">🏥</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Rede Credenciada</h3>
+                    <p class="text-gray-600">Mais de 5.000 hospitais e clínicas em todo o Brasil</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja a rede
+                    </a>
+                </div>
+
+                <!-- Card 2: Atendimento 24h -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-4">
+                    <div class="mb-4 text-4xl">📞</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Atendimento 24h</h3>
+                    <p class="text-gray-600">Suporte médico e orientação disponível a qualquer hora</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja tudo
+                    </a>
+                </div>
+
+                <!-- Card 3: Cobertura Completa -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-5">
+                    <div class="mb-4 text-4xl">💊</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Cobertura Completa</h3>
+                    <p class="text-gray-600">Consultas, exames, cirurgias e medicamentos inclusos</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja tudo
+                    </a>
+                </div>
+
+                <!-- Card 4: Emergência -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-6">
+                    <div class="mb-4 text-4xl">🚑</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Emergência</h3>
+                    <p class="text-gray-600">Atendimento de emergência rápido e eficiente</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja tudo
+                    </a>
+                </div>
+
+                <!-- Card 5: Especialistas -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-7">
+                    <div class="mb-4 text-4xl">👨‍⚕️</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Especialistas</h3>
+                    <p class="text-gray-600">Acesso a médicos especialistas de renome</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja tudo
+                    </a>
+                </div>
+
+                <!-- Card 6: App Móvel -->
+                <div class="glass-card rounded-2xl p-6 lg:p-8 relative bg-white/70 border border-gray-100 animate-fade-in-up delay-8">
+                    <div class="mb-4 text-4xl">📱</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">App Móvel</h3>
+                    <p class="text-gray-600">Gerencie seu plano pelo celular com facilidade</p>
+                    <a href="#" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full mt-4 hover:bg-blue-200 hover:text-blue-800 transition-colors" onclick="return false;">
+                        Veja tudo
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+<!-- END: diferenciais.htm -->
+
+    <script src="htm-sections/widget/whatsapp-widget.js"></script>
+</body>
+</html>
